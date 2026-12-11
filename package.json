@@ -1,8 +1,15 @@
 {
   "name": "gmail-regex-cleaner-apps-script",
-  "version": "0.3.7",
+  "version": "0.3.14",
   "private": true,
   "description": "A Google Apps Script that helps you delete Gmail messages older than n days that match your custom regex filters.",
+  "author": "Chris K.Y. FUNG (https://chriskyfung.github.io/)",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
   "scripts": {
     "build": "pnpm run clean && node scripts/build.mjs && pnpm run update-timezone",
     "clean": "rimraf dist",
@@ -32,8 +39,6 @@
     "mail-filter",
     "mail-remove"
   ],
-  "author": "Chris K.Y. FUNG (https://chriskyfung.github.io/)",
-  "license": "AGPL-3.0",
   "bugs": {
     "url": "https://github.com/chriskyfung/gmail-regex-cleaner-apps-script/issues"
   },
@@ -53,10 +58,6 @@
       "exclude": []
     }
   },
-  "engines": {
-    "node": "^22.18.0 || >=24.11.0"
-  },
-  "type": "module",
   "devDependencies": {
     "@babel/core": "^8.1.4",
     "@babel/preset-env": "^8.0.7",
@@ -81,6 +82,5 @@
   },
   "dependencies": {
     "sanitize-html": "^2.18.2"
-  },
-  "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1"
+  }
 }
