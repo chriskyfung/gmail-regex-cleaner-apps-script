@@ -5,6 +5,64 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.3.14 - 2026-12-11
+
+#### 📦 Dependencies
+
+* Bump `minimatch` (#230), `cross-spawn` (#232), `glob` (#231), and `rollup` (#225); bump dev-dependencies group (#229, #227) and `eslint` group (#224)
+
+#### 🚀 CI
+
+* Reduce Dependabot frequency and groups
+
+## v0.3.13 - 2026-11-18
+
+#### 📦 Dependencies
+
+* Bump `sanitize-html` (#221), `hono` to 4.13.18 (#220), `rollup` (#222), `@babel/core` (#223), types group (#218), dev-dependencies group (#219), and `eslint` group (#216)
+
+## v0.3.12 - 2026-11-03
+
+#### 🔧 Changed
+
+* Migrate project to ES modules; migrate package manager from npm to pnpm (remove `package-lock.json`, update docs and CI)
+
+#### 📦 Dependencies
+
+* Bump `sanitize-html` to 2.18.1 (#207), `body-parser` and `ip-address`, dependencies and overrides (#215), `rollup` (#199, #203, #206, #210), `eslint` group (#198, #202, #205), `fast-uri` (#208), `@types/google-apps-script` (#211), `@babel/core` (#212), `@hono/node-server` to 2.1.6 (#213), `qs` to 6.17.0 (#209), dev-dependencies group (#200), and `@modelcontextprotocol/sdk` (#201)
+
+## v0.3.11 - 2026-10-07
+
+#### 📦 Dependencies
+
+* Bump `hono` (#191, #193), `ip-address` (#192), `fast-uri` (#190), `prettier` (#189), `rollup` (#185, #188, #194), `source-map-js` (#197), `proxy-addr` (#196), `brace-expansion` (#195), `@types/google-apps-script` (#182), dev-dependencies group (#183, #186), jest group (#184), and `eslint` group (#181)
+
+## v0.3.10 - September 10, 2026
+
+#### 📦 Dependencies
+
+* Bump `js-yaml` to 4.3.2 (#180), `nanoid` (#179), `hono` to 4.13.1 (#161), `@google/clasp` (#171, #178), `@hono/node-server` (#165), `@types/google-apps-script` (#164), `browserslist` (#174), `@humanfs/node` (#173), `rollup` (#163, #169, #177), `eslint` group (#166, #168, #170, #175), `globals` (#162), and `jest` group (#176)
+
+## v0.3.9 - 2026-08-06
+
+#### 📦 Dependencies
+
+* Bump `fast-uri` (#152, #160), `ip-address` (#159), `postcss` to 8.5.25 (#158), `brace-expansion` (#157), `rollup` (#156), `eslint` group (#150, #155), dev-dependencies group (#151), `eslint-plugin-jest` (#154), and `hono` to 4.12.31 (#153)
+
+## v0.3.8 - 2026-07-22
+
+#### 🔒 Security
+
+* Override `js-yaml` to `4.2.0` to address CVE-2026-53550 (#141)
+
+#### 🚀 CI
+
+* Update Node.js CI matrix and engine requirements (#146); bump `actions/checkout` (#138) and `actions/setup-node` (#148)
+
+#### 📦 Dependencies
+
+* Bump `rollup` (#140, #143), `eslint` group (#139, #145), `prettier` (#144, #147), `hono` to 4.12.26 (#137), and `eslint-plugin-jest` (#142)
+
 ## [0.3.7] - 2026-06-16
 
 ### Security
