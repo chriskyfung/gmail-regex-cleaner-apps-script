@@ -2,6 +2,10 @@ import { rollup } from 'rollup';
 import config from '../rollup.config.mjs';
 import fs from 'fs';
 import path from 'path';
+import {
+  assertGasCompatibleSyntax,
+  transpileForGas,
+} from './transpile-gas.mjs';
 
 async function build() {
   // Ensure dist directory exists
@@ -10,7 +14,7 @@ async function build() {
     fs.mkdirSync(distDir);
   }
 
-  // 1. Handle code.js with Rollup
+  // 1. Handle code.js with Rollup (includes Babel transpilation for GAS)
   const bundle = await rollup(config);
   await bundle.write(config.output);
   await bundle.close();
@@ -24,8 +28,11 @@ async function build() {
   const endIndex = code.indexOf('	}\n', startIndex);
   if (startIndex !== -1 && endIndex !== -1) {
     code = code.slice(0, startIndex) + code.slice(endIndex + 3);
-    fs.writeFileSync(codePath, code.trim());
   }
+
+  code = code.trim();
+  await assertGasCompatibleSyntax(code, codePath);
+  fs.writeFileSync(codePath, code);
 
   // 2. Handle examples.js
   const packageJsonPath = 'package.json';
@@ -48,7 +55,15 @@ async function build() {
     return true; // Keep blocks without function definitions (like file-level comments)
   });
 
-  fs.writeFileSync(examplesDestPath, includedFunctions.join('\n\n'));
+  const transpiledExamples = await transpileForGas(
+    includedFunctions.join('\n\n'),
+    {
+      filename: examplesSrcPath,
+      sourceType: 'script',
+    }
+  );
+  await assertGasCompatibleSyntax(transpiledExamples.code, examplesDestPath);
+  fs.writeFileSync(examplesDestPath, transpiledExamples.code);
 
   // 3. Copy appsscript.json
   fs.copyFileSync('src/appsscript.json', path.join(distDir, 'appsscript.json'));
