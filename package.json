@@ -22,7 +22,7 @@
     "push": "clasp push",
     "push:watch": "clasp push -w",
     "status": "clasp status",
-    "open": "clasp open",
+    "open": "clasp open-script",
     "deployments": "clasp deployments",
     "versions": "clasp versions",
     "logs": "clasp logs",
