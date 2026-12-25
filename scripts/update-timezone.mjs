@@ -8,4 +8,4 @@ appsscript.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 fs.writeFileSync(filePath, JSON.stringify(appsscript, null, 2));
 
-console.log(`Updated timezone to ${appsscript.timezone} in ${filePath}`);
+console.log(`Updated timezone to ${appsscript.timeZone} in ${filePath}`);

@@ -1,5 +1,6 @@
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
+import { gasBabelPlugin } from './scripts/transpile-gas.mjs';
 
 export default {
   input: 'src/code.js',
@@ -15,5 +16,6 @@ export default {
       browser: true,
     }),
     commonjs(),
+    gasBabelPlugin(),
   ],
 };
