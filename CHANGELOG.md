@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.3.16 - 2026-12-25
+
+#### 🐛 Fixed
+
+* Update `clasp open` command to `clasp open-script` for Google Apps Script (#237)
+* Add Babel transpilation for Google Apps Script compatibility in the build (#236)
+
 ## v0.3.15 - 2026-12-24
 
 #### 🔒 Security
